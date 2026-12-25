@@ -38,6 +38,7 @@ jobs:
           git add Fallidos.m3u
           git add historial_fallos.json
           git add Informe_Depuracion.txt
+          git add Canales_En_Revision.m3u
           
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar y depurar lista IPTV"
