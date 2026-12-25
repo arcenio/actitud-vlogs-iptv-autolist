@@ -11,6 +11,7 @@ BASE = Path(__file__).resolve().parent
 PLAYLIST = BASE / "Actitud_Vlogs.m3u"
 REVIEW = BASE / "Canales_En_Revision.m3u"
 FAILED = BASE / "Fallidos.m3u"
+HIDDEN = BASE / "ocultos.txt"
 STATE = BASE / "historial_fallos.json"
 REPORT = BASE / "Informe_Depuracion.txt"
 
@@ -18,7 +19,6 @@ MAX_FAILURES = 3
 MAX_WORKERS = 20
 TIMEOUT = 15
 
-# Errores definitivos que requieren confirmacion repetida.
 DEFINITIVE_ERRORS = (404, 410)
 
 
@@ -51,6 +51,19 @@ def read_playlist(path):
             metadata = []
 
     return entries
+
+
+def load_hidden():
+    if not HIDDEN.exists():
+        return set()
+
+    return {
+        line.strip()
+        for line in HIDDEN.read_text(
+            encoding="utf-8-sig"
+        ).splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    }
 
 
 def load_state():
@@ -117,43 +130,61 @@ def write_playlist(path, entries):
 
 
 def main():
-    # Recuperar todas las transmisiones disponibles.
+    hidden_urls = load_hidden()
+
+    # Recuperar listas anteriores.
     entries = read_playlist(PLAYLIST)
     previous_review = read_playlist(REVIEW)
     previous_failed = read_playlist(FAILED)
 
-    # Evitar direcciones URL repetidas.
+    # Unificar sin duplicar direcciones.
     combined = {}
 
     for item in entries + previous_review + previous_failed:
         combined.setdefault(item["url"], item)
 
-    entries = list(combined.values())
+    all_entries = list(combined.values())
 
-    if not entries:
-        raise RuntimeError("No hay canales para comprobar.")
+    # Separar canales ocultos de los que se comprobaran.
+    hidden_entries = [
+        item for item in all_entries
+        if item["url"] in hidden_urls
+    ]
+
+    entries = [
+        item for item in all_entries
+        if item["url"] not in hidden_urls
+    ]
+
+    if not all_entries:
+        raise RuntimeError(
+            "No hay canales para comprobar."
+        )
+
+    print(f"Canales ocultos: {len(hidden_entries)}")
+    print(f"Canales por comprobar: {len(entries)}")
 
     state = load_state()
     results = {}
 
-    print(f"Comprobando {len(entries)} transmisiones...")
+    # Comprobar solamente los canales visibles.
+    if entries:
+        with ThreadPoolExecutor(
+            max_workers=MAX_WORKERS
+        ) as pool:
 
-    with ThreadPoolExecutor(
-        max_workers=MAX_WORKERS
-    ) as pool:
+            futures = {
+                pool.submit(check_url, item["url"]): item["url"]
+                for item in entries
+            }
 
-        futures = {
-            pool.submit(check_url, item["url"]): item["url"]
-            for item in entries
-        }
+            for future in as_completed(futures):
+                url = futures[future]
 
-        for future in as_completed(futures):
-            url = futures[future]
-
-            try:
-                results[url] = future.result()
-            except Exception as error:
-                results[url] = ("unknown", str(error))
+                try:
+                    results[url] = future.result()
+                except Exception as error:
+                    results[url] = ("unknown", str(error))
 
     active = []
     review = []
@@ -195,8 +226,6 @@ def main():
                 review.append(item)
 
         else:
-            # Un error temporal no se considera
-            # una confirmacion de canal caido.
             record["failures"] = 0
             record["last_error"] = detail
             review.append(item)
@@ -211,7 +240,16 @@ def main():
                 f"{url} | {detail}"
             )
 
-    # Guardar cada categoria por separado.
+    # Conservar los canales ocultos en revision.
+    # Asi pueden recuperarse al quitar su URL de ocultos.txt.
+    review_combined = {}
+    
+    for item in review + hidden_entries:
+        review_combined.setdefault(item["url"], item)
+
+    review = list(review_combined.values())
+
+    # Guardar cada categoria.
     write_playlist(PLAYLIST, active)
     write_playlist(REVIEW, review)
     write_playlist(FAILED, removed)
@@ -228,13 +266,16 @@ def main():
     report.extend([
         "",
         "========== RESULTADO ==========",
-        f"Total comprobado: {len(entries)}",
+        f"Total de direcciones: {len(all_entries)}",
+        f"Canales comprobados: {len(entries)}",
         f"Canales activos: {len(active)}",
         f"Canales en revision: {len(review)}",
-        f"Canales excluidos: {len(removed)}",
+        f"Canales excluidos por fallos: {len(removed)}",
+        f"Canales ocultos manualmente: {len(hidden_entries)}",
         "",
-        "Nota: HTTP correcto no garantiza reproduccion completa.",
-        "Se recomienda probar la lista en un reproductor IPTV."
+        "Los canales ocultos no aparecen en la lista principal.",
+        "Se conservan en revision para permitir su recuperacion.",
+        "HTTP correcto no garantiza reproduccion completa."
     ])
 
     REPORT.write_text(
