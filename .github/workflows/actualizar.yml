@@ -1,3 +1,4 @@
+
 name: Actualizar lista IPTV
 
 on:
@@ -25,13 +26,21 @@ jobs:
       - name: Generar lista M3U
         run: python generar.py
 
+      - name: Depurar transmisiones
+        run: python depurar.py
+
       - name: Guardar lista actualizada
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add Actitud_Vlogs.m3u
+          git add Fallidos.m3u
+          git add historial_fallos.json
+          git add Informe_Depuracion.txt
+          
           if ! git diff --cached --quiet; then
-            git commit -m "Actualizar lista IPTV"
+            git commit -m "Actualizar y depurar lista IPTV"
             git push
           else
             echo "La lista no presenta cambios."
