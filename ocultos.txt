@@ -1,0 +1,3 @@
+# ACTITUD VLOGS IPTV
+# Agregar aqui las URL exactas de los canales que quieras ocultar.
+# Una direccion por linea.
