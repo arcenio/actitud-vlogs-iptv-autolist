@@ -1,0 +1,4 @@
+ARGENTINA=https://iptv-org.github.io/iptv/countries/ar.m3u
+COLOMBIA=https://iptv-org.github.io/iptv/countries/co.m3u
+MEXICO=https://iptv-org.github.io/iptv/countries/mx.m3u
+DEPORTES=https://iptv-org.github.io/iptv/categories/sports.m3u
