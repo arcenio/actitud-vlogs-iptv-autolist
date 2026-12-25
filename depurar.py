@@ -7,53 +7,24 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 BASE = Path(__file__).resolve().parent
-INPUT = BASE / "Actitud_Vlogs.m3u"
-OUTPUT = BASE / "Actitud_Vlogs.m3u"
+
+PLAYLIST = BASE / "Actitud_Vlogs.m3u"
 FAILED = BASE / "Fallidos.m3u"
 STATE = BASE / "historial_fallos.json"
 REPORT = BASE / "Informe_Depuracion.txt"
 
 MAX_FAILURES = 3
 MAX_WORKERS = 20
-TIMEOUT = 12
+TIMEOUT = 15
 
-def read_state():
-    if STATE.exists():
-        try:
-            return json.loads(STATE.read_text(encoding="utf-8"))
-        except (ValueError, OSError):
-            pass
-    return {}
+# Errores que pueden justificar una exclusion
+DEFINITIVE_ERRORS = (401, 403, 404, 410)
 
-def check_url(url):
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "ActitudVlogs-M3U-AutoList/2.0",
-            "Range": "bytes=0-4095"
-        }
-    )
 
-    try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            status = response.status
-            content = response.read(4096)
+def read_playlist(path):
+    if not path.exists():
+        return []
 
-        if status in (200, 206) and b"#EXTM3U" in content:
-            return "ok", f"HTTP {status}: manifiesto HLS recibido"
-
-        return "unknown", f"HTTP {status}: respuesta no concluyente"
-
-    except urllib.error.HTTPError as error:
-        if error.code in (404, 410):
-            return "failed", f"HTTP {error.code}: recurso no encontrado"
-
-        return "unknown", f"HTTP {error.code}: acceso o respuesta no concluyente"
-
-    except Exception as error:
-        return "unknown", f"Error temporal o de conexión: {error}"
-
-def parse_playlist(path):
     lines = path.read_text(
         encoding="utf-8-sig",
         errors="replace"
@@ -80,14 +51,87 @@ def parse_playlist(path):
 
     return entries
 
+
+def load_state():
+    if STATE.exists():
+        try:
+            return json.loads(STATE.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            print("Aviso: historial no legible. Se inicia uno nuevo.")
+
+    return {}
+
+
+def check_url(url):
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "ActitudVlogs-M3U-AutoList/2.0",
+            "Range": "bytes=0-4095"
+        }
+    )
+
+    try:
+        with urllib.request.urlopen(
+            request, timeout=TIMEOUT
+        ) as response:
+
+            status = response.status
+            content = response.read(4096)
+
+        if not content:
+            return "unknown", f"HTTP {status}: respuesta vacia"
+
+        if content.lstrip().lower().startswith(
+            (b"<!doctype html", b"<html")
+        ):
+            return "unknown", "Respuesta HTML, no es prueba de video"
+
+        return "ok", f"HTTP {status}: contenido recibido"
+
+    except urllib.error.HTTPError as error:
+        if error.code in DEFINITIVE_ERRORS:
+            return "failed", f"HTTP {error.code}"
+
+        return "unknown", f"HTTP {error.code}: revisar manualmente"
+
+    except Exception as error:
+        return "unknown", f"Error temporal: {error}"
+
+
+def write_playlist(path, entries):
+    output = ["#EXTM3U"]
+
+    for item in entries:
+        output.extend(item["metadata"])
+        output.append(item["url"])
+
+    path.write_text(
+        "\n".join(output) + "\n",
+        encoding="utf-8"
+    )
+
+
 def main():
-    if not INPUT.exists():
-        raise FileNotFoundError("No existe Actitud_Vlogs.m3u")
+    # Leer ambas listas antes de modificarlas.
+    entries = read_playlist(PLAYLIST)
+    previous_failed = read_playlist(FAILED)
 
-    entries = parse_playlist(INPUT)
-    state = read_state()
+    # Recuperar tambien los canales excluidos anteriormente.
+    combined = {}
+    for item in entries + previous_failed:
+        combined.setdefault(item["url"], item)
 
+    entries = list(combined.values())
+
+    if not entries:
+        raise RuntimeError("No hay canales para comprobar.")
+
+    state = load_state()
     results = {}
+
+    print(f"Comprobando {len(entries)} transmisiones...")
+
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futures = {
             pool.submit(check_url, item["url"]): item["url"]
@@ -96,6 +140,7 @@ def main():
 
         for future in as_completed(futures):
             url = futures[future]
+
             try:
                 results[url] = future.result()
             except Exception as error:
@@ -104,7 +149,7 @@ def main():
     active = []
     removed = []
     report = [
-        "INFORME DE DEPURACION - ACTITUD VLOGS",
+        "ACTITUD VLOGS - INFORME DE DEPURACION",
         time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
         ""
     ]
@@ -129,30 +174,19 @@ def main():
                 active.append(item)
 
         else:
-            # Los errores ambiguos no provocan eliminacion.
+            # No eliminar por errores temporales o ambiguos.
             active.append(item)
 
         state[url] = record
 
-        if status == "failed":
+        if status != "ok":
             report.append(
-                f"FALLO {record.get('failures', 0)}/"
-                f"{MAX_FAILURES} - {url} - {detail}"
+                f"{status.upper()} | "
+                f"{record.get('failures', 0)}/3 | "
+                f"{url} | {detail}"
             )
 
-    def write_playlist(path, items):
-        output = ["#EXTM3U"]
-
-        for item in items:
-            output.extend(item["metadata"])
-            output.append(item["url"])
-
-        path.write_text(
-            "\n".join(output) + "\n",
-            encoding="utf-8"
-        )
-
-    write_playlist(OUTPUT, active)
+    write_playlist(PLAYLIST, active)
     write_playlist(FAILED, removed)
 
     STATE.write_text(
@@ -162,16 +196,20 @@ def main():
 
     report.extend([
         "",
-        f"Total revisado: {len(entries)}",
+        f"Total comprobado: {len(entries)}",
         f"Conservados: {len(active)}",
         f"Excluidos: {len(removed)}",
-        f"Comprobaciones no concluyentes: "
-        f"{sum(1 for s, _ in results.values() if s == 'unknown')}"
+        f"Errores no concluyentes: "
+        f"{sum(1 for status, _ in results.values() if status == 'unknown')}"
     ])
 
-    REPORT.write_text("\n".join(report) + "\n", encoding="utf-8")
+    REPORT.write_text(
+        "\n".join(report) + "\n",
+        encoding="utf-8"
+    )
 
     print("\n".join(report))
+
 
 if __name__ == "__main__":
     main()
