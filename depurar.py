@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 BASE = Path(__file__).resolve().parent
 
 PLAYLIST = BASE / "Actitud_Vlogs.m3u"
+REVIEW = BASE / "Canales_En_Revision.m3u"
 FAILED = BASE / "Fallidos.m3u"
 STATE = BASE / "historial_fallos.json"
 REPORT = BASE / "Informe_Depuracion.txt"
@@ -17,8 +18,8 @@ MAX_FAILURES = 3
 MAX_WORKERS = 20
 TIMEOUT = 15
 
-# Errores que pueden justificar una exclusion
-DEFINITIVE_ERRORS = (401, 403, 404, 410)
+# Errores definitivos que requieren confirmacion repetida.
+DEFINITIVE_ERRORS = (404, 410)
 
 
 def read_playlist(path):
@@ -55,9 +56,11 @@ def read_playlist(path):
 def load_state():
     if STATE.exists():
         try:
-            return json.loads(STATE.read_text(encoding="utf-8"))
+            return json.loads(
+                STATE.read_text(encoding="utf-8")
+            )
         except (ValueError, OSError):
-            print("Aviso: historial no legible. Se inicia uno nuevo.")
+            print("Aviso: historial no legible.")
 
     return {}
 
@@ -66,26 +69,27 @@ def check_url(url):
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "ActitudVlogs-M3U-AutoList/2.0",
+            "User-Agent": "ActitudVlogs-M3U-AutoList/3.0",
             "Range": "bytes=0-4095"
         }
     )
 
     try:
         with urllib.request.urlopen(
-            request, timeout=TIMEOUT
+            request,
+            timeout=TIMEOUT
         ) as response:
 
             status = response.status
             content = response.read(4096)
 
         if not content:
-            return "unknown", f"HTTP {status}: respuesta vacia"
+            return "unknown", "Respuesta vacia"
 
         if content.lstrip().lower().startswith(
             (b"<!doctype html", b"<html")
         ):
-            return "unknown", "Respuesta HTML, no es prueba de video"
+            return "unknown", "Respuesta HTML, revisar"
 
         return "ok", f"HTTP {status}: contenido recibido"
 
@@ -93,7 +97,7 @@ def check_url(url):
         if error.code in DEFINITIVE_ERRORS:
             return "failed", f"HTTP {error.code}"
 
-        return "unknown", f"HTTP {error.code}: revisar manualmente"
+        return "unknown", f"HTTP {error.code}: revisar"
 
     except Exception as error:
         return "unknown", f"Error temporal: {error}"
@@ -113,13 +117,15 @@ def write_playlist(path, entries):
 
 
 def main():
-    # Leer ambas listas antes de modificarlas.
+    # Recuperar todas las transmisiones disponibles.
     entries = read_playlist(PLAYLIST)
+    previous_review = read_playlist(REVIEW)
     previous_failed = read_playlist(FAILED)
 
-    # Recuperar tambien los canales excluidos anteriormente.
+    # Evitar direcciones URL repetidas.
     combined = {}
-    for item in entries + previous_failed:
+
+    for item in entries + previous_review + previous_failed:
         combined.setdefault(item["url"], item)
 
     entries = list(combined.values())
@@ -132,7 +138,10 @@ def main():
 
     print(f"Comprobando {len(entries)} transmisiones...")
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+    with ThreadPoolExecutor(
+        max_workers=MAX_WORKERS
+    ) as pool:
+
         futures = {
             pool.submit(check_url, item["url"]): item["url"]
             for item in entries
@@ -147,10 +156,15 @@ def main():
                 results[url] = ("unknown", str(error))
 
     active = []
+    review = []
     removed = []
+
     report = [
         "ACTITUD VLOGS - INFORME DE DEPURACION",
-        time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+        time.strftime(
+            "%Y-%m-%d %H:%M:%S UTC",
+            time.gmtime()
+        ),
         ""
     ]
 
@@ -158,49 +172,69 @@ def main():
         url = item["url"]
         status, detail = results[url]
 
-        record = state.get(url, {"failures": 0})
+        record = state.get(
+            url,
+            {"failures": 0}
+        )
 
         if status == "ok":
-            record = {"failures": 0}
+            record["failures"] = 0
+            record["last_error"] = ""
             active.append(item)
 
         elif status == "failed":
-            record["failures"] = record.get("failures", 0) + 1
+            record["failures"] = (
+                record.get("failures", 0) + 1
+            )
+
             record["last_error"] = detail
 
             if record["failures"] >= MAX_FAILURES:
                 removed.append(item)
             else:
-                active.append(item)
+                review.append(item)
 
         else:
-            # No eliminar por errores temporales o ambiguos.
-            active.append(item)
+            # Un error temporal no se considera
+            # una confirmacion de canal caido.
+            record["failures"] = 0
+            record["last_error"] = detail
+            review.append(item)
 
+        record["last_status"] = status
         state[url] = record
 
         if status != "ok":
             report.append(
                 f"{status.upper()} | "
-                f"{record.get('failures', 0)}/3 | "
+                f"{record['failures']}/{MAX_FAILURES} | "
                 f"{url} | {detail}"
             )
 
+    # Guardar cada categoria por separado.
     write_playlist(PLAYLIST, active)
+    write_playlist(REVIEW, review)
     write_playlist(FAILED, removed)
 
     STATE.write_text(
-        json.dumps(state, indent=2, ensure_ascii=False),
+        json.dumps(
+            state,
+            indent=2,
+            ensure_ascii=False
+        ),
         encoding="utf-8"
     )
 
     report.extend([
         "",
+        "========== RESULTADO ==========",
         f"Total comprobado: {len(entries)}",
-        f"Conservados: {len(active)}",
-        f"Excluidos: {len(removed)}",
-        f"Errores no concluyentes: "
-        f"{sum(1 for status, _ in results.values() if status == 'unknown')}"
+        f"Canales activos: {len(active)}",
+        f"Canales en revision: {len(review)}",
+        f"Canales excluidos: {len(removed)}",
+        "",
+        "Nota: HTTP correcto no garantiza reproduccion completa.",
+        "Se recomienda probar la lista en un reproductor IPTV."
     ])
 
     REPORT.write_text(
