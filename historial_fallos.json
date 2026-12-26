@@ -26,8 +26,8 @@
   },
   "https://tv.alterna.ar/web/live.m3u8": {
     "failures": 0,
-    "last_error": "Error temporal: <urlopen error timed out>",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://138.121.15.230:9002/AMC/index.m3u8": {
     "failures": 0,
@@ -55,9 +55,9 @@
     "last_status": "ok"
   },
   "https://streamyes.alsolnet.com/azaharesfm/live/playlist.m3u8": {
-    "failures": 1,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://streaming01.mikrolive.tv/bayrestv/live/playlist.m3u8": {
     "failures": 0,
@@ -75,7 +75,7 @@
     "last_status": "unknown"
   },
   "https://redirector.rudo.video/hls-video/c54ac2799874375c81c1672abb700870537c5223/bravo/bravo.smil/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -140,7 +140,7 @@
     "last_status": "ok"
   },
   "https://stream.arcast.com.ar/canal3/canal3/playlist.m3u8": {
-    "failures": 3,
+    "failures": 4,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -185,7 +185,7 @@
     "last_status": "ok"
   },
   "https://stmv4.voxtvhd.com.br/canal5pueblo/canal5pueblo/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -195,7 +195,7 @@
     "last_status": "ok"
   },
   "https://videostream.shockmedia.com.ar:19360/canal5alfatvchepes/canal5alfatvchepes.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -205,14 +205,14 @@
     "last_status": "ok"
   },
   "https://stmvideo6.livecastv.com/vientorecio/vientorecio/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://stream.arcast.live/canal7jujuy/ngrp:canal7jujuy_all/playlist.m3u8": {
-    "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "failures": 1,
+    "last_error": "HTTP 404",
+    "last_status": "failed"
   },
   "https://stream.arcast.com.ar/c7nq/ngrp:c7nq_all/playlist.m3u8": {
     "failures": 0,
@@ -220,9 +220,9 @@
     "last_status": "ok"
   },
   "https://vivo.solumedia.com:19360/cooperativa/cooperativa.m3u8": {
-    "failures": 1,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://stream.arcast.com.ar/envivo/castv/playlist.m3u8": {
     "failures": 0,
@@ -245,7 +245,7 @@
     "last_status": "ok"
   },
   "https://stream.arcast.live/ahora/ahora/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -260,7 +260,7 @@
     "last_status": "unknown"
   },
   "https://stream.arcast.net:4443/canal10/ngrp:canal10_all/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -310,7 +310,7 @@
     "last_status": "unknown"
   },
   "https://stmvideo3.livecastv.com/canal20/canal20/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -350,9 +350,9 @@
     "last_status": "ok"
   },
   "https://streamconex.com:19360/santaclara-1/santaclara-1.m3u8": {
-    "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "failures": 1,
+    "last_error": "HTTP 404",
+    "last_status": "failed"
   },
   "https://streamconex.com:19360/villamaza/villamaza.m3u8": {
     "failures": 0,
@@ -381,8 +381,8 @@
   },
   "https://vs20.live.opencaster.com/canalpulpotv_bdeee6e2/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "HTTP 403: revisar",
+    "last_status": "unknown"
   },
   "https://streaming.telered.com.ar/santa-maria/streaming/mystream.m3u8": {
     "failures": 0,
@@ -460,9 +460,9 @@
     "last_status": "ok"
   },
   "https://vivo.solumedia.com:19360/moreno953/moreno953.m3u8": {
-    "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "failures": 1,
+    "last_error": "HTTP 404",
+    "last_status": "failed"
   },
   "http://190.93.224.42/COMEDY-CENTRAL/index.m3u8": {
     "failures": 0,
@@ -475,9 +475,9 @@
     "last_status": "ok"
   },
   "https://617c5175c970b.streamlock.net:4444/13max2/live13maxtv2026/playlist.m3u8": {
-    "failures": 3,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://tv.mediacp.eu:19360/cosmos/cosmos.m3u8": {
     "failures": 0,
@@ -551,8 +551,8 @@
   },
   "http://15.204.246.24:8080/elnueveHD/index.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://edgectc.com/CANAL7_MZA/index.m3u8": {
     "failures": 0,
@@ -561,8 +561,8 @@
   },
   "https://livetrx01.vodgc.net/eltrecetv/index.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn2-mux/playlist.m3u8": {
     "failures": 0,
@@ -595,12 +595,12 @@
     "last_status": "ok"
   },
   "https://stmvideo6.livecastv.com/radioactivasanjuan/radioactivasanjuan/playlist.m3u8": {
-    "failures": 4,
+    "failures": 5,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/1552.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -681,8 +681,8 @@
   },
   "http://15.204.246.24:8080/MTVHD/index.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://videostream.shockmedia.com.ar/hls/multivisionfederal/multivisionfederal.m3u8": {
     "failures": 0,
@@ -715,12 +715,12 @@
     "last_status": "ok"
   },
   "https://ntvcanal7.com.ar:81/dash/stream.mpd": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://panel.host-live.com:19360/20004/20004.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -775,12 +775,12 @@
     "last_status": "unknown"
   },
   "https://iptv.ixfo.com.ar:30443/live/RadioUpTvStreaming/playlist.m3u8": {
-    "failures": 11,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://live.enhdtv.com:8081/radioiguazutv/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -800,7 +800,7 @@
     "last_status": "unknown"
   },
   "https://iptv.ixfo.com.ar:30443/live/sanpedrotv/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -825,7 +825,7 @@
     "last_status": "ok"
   },
   "https://tv.streamcasthd.com:3536/live/siontvlive.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -870,7 +870,7 @@
     "last_status": "ok"
   },
   "https://videohd.live:19360/8016/8016.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -910,7 +910,7 @@
     "last_status": "ok"
   },
   "http://www.coninfo.net:1935/previsoratv/live/playlist.m3u8": {
-    "failures": 3,
+    "failures": 4,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -930,7 +930,7 @@
     "last_status": "unknown"
   },
   "https://videohd.live:19360/8008/8008.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -1131,8 +1131,8 @@
   },
   "http://190.109.2.92:8000/play/a010/index.m3u8": {
     "failures": 0,
-    "last_error": "Error temporal: <urlopen error timed out>",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://stmv1.voxtvhd.com.br/alpavision/alpavision/playlist.m3u8": {
     "failures": 0,
@@ -1150,9 +1150,9 @@
     "last_status": "ok"
   },
   "https://video2.lhdserver.es/canal9cosespu/live.m3u8": {
-    "failures": 11,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://181.78.8.199:8000/play/a0e4/index.m3u8": {
     "failures": 0,
@@ -1165,7 +1165,7 @@
     "last_status": "ok"
   },
   "https://movil.ejeserver.com/live/calimatv.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -1176,8 +1176,8 @@
   },
   "https://vs20.live.opencaster.com/canalchd2025_8d99626c/index.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://canal.mediaserver.com.co/live/cinedios.m3u8": {
     "failures": 0,
@@ -1196,8 +1196,8 @@
   },
   "http://190.109.2.92:8000/play/a00z/index.m3u8": {
     "failures": 0,
-    "last_error": "Error temporal: <urlopen error timed out>",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://movil.ejeserver.com/live/teledoradahd.m3u8": {
     "failures": 0,
@@ -1205,9 +1205,9 @@
     "last_status": "ok"
   },
   "https://movil.ejeserver.com/live/nets.m3u8": {
-    "failures": 4,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://canal.mediaserver.com.co/live/oracionconson.m3u8": {
     "failures": 0,
@@ -1255,7 +1255,7 @@
     "last_status": "ok"
   },
   "https://stmv4.voxtvhd.com.br/canicatv/canicatv/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -1281,8 +1281,8 @@
   },
   "http://15.204.246.24:8080/CinecanalHD/index.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://138.121.15.230:9002/CITY-TV/index.m3u8": {
     "failures": 0,
@@ -1310,9 +1310,9 @@
     "last_status": "unknown"
   },
   "https://cloudvideo.servers10.com:8081/latinchaneltv/index.m3u8": {
-    "failures": 1,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://movil.ejeserver.com/live/cncsantander.m3u8": {
     "failures": 0,
@@ -1426,8 +1426,8 @@
   },
   "http://15.204.246.24:8080/FXHD/index.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://138.121.15.230:9002/HISTORY-2/index.m3u8": {
     "failures": 0,
@@ -1436,8 +1436,8 @@
   },
   "http://15.204.246.24:8080/HistoryHD/index.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://181.78.211.244:8005/play/a06w/index.m3u8": {
     "failures": 0,
@@ -1455,9 +1455,9 @@
     "last_status": "ok"
   },
   "https://tv.kaludecolombia.com/memfs/d71c0104-4752-4690-bdbf-19aa849da6c4.m3u8": {
-    "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "failures": 1,
+    "last_error": "HTTP 404",
+    "last_status": "failed"
   },
   "https://movil.ejeserver.com/live/lamoradatv.m3u8": {
     "failures": 0,
@@ -1511,8 +1511,8 @@
   },
   "http://15.204.246.24:8080/NatGeoHD/index.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://streaming.onnethn.com/NICK_JR/playlist.m3u8": {
     "failures": 0,
@@ -1565,7 +1565,7 @@
     "last_status": "ok"
   },
   "https://vs20.live.opencaster.com/panche_3c70d368/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -1650,7 +1650,7 @@
     "last_status": "ok"
   },
   "https://vs20.live.opencaster.com/soonatv_a1a564a9/index.m3u8": {
-    "failures": 4,
+    "failures": 5,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -1700,9 +1700,9 @@
     "last_status": "unknown"
   },
   "https://eu1.servers10.com:8081/teleandes/index.m3u8": {
-    "failures": 11,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://138.121.15.230:9002/TELEANTIOQUIA/index.m3u8": {
     "failures": 0,
@@ -1710,9 +1710,9 @@
     "last_status": "ok"
   },
   "https://tvstreaming.albpo.com/memfs/18dd99fc-d98e-41ad-b5e8-03f2d7f98bdb.m3u8": {
-    "failures": 3,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://138.121.15.230:9002/TELECAFE/index.m3u8": {
     "failures": 0,
@@ -1765,7 +1765,7 @@
     "last_status": "ok"
   },
   "http://38.134.250.110:8000/play/a00n/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -1805,7 +1805,7 @@
     "last_status": "ok"
   },
   "https://movil.ejeserver.com/live/tvrivera.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -1840,9 +1840,9 @@
     "last_status": "unknown"
   },
   "https://movil.ejeserver.com/live/veotv.m3u8": {
-    "failures": 11,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://192.144.113.132:1935/live/ViveTV/playlist.m3u8": {
     "failures": 0,
@@ -1965,7 +1965,7 @@
     "last_status": "unknown"
   },
   "https://s5.mexside.net:1936/medios/medios/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -1995,42 +1995,42 @@
     "last_status": "ok"
   },
   "https://stream-207963.castr.net/65313d270e749722b6474684/live_1c690d40dfb711eeabd66ba1b9ba93a1/index.fmp4.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://stream-207963.castr.net/65313d270e749722b6474684/live_38c14fb0dfbd11ee8847c303f3096501/index.fmp4.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://stream-207963.castr.net/65313d270e749722b6474684/live_55784330f36711ee97a7a19a8448730c/index.fmp4.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://stream-207963.castr.net/65313d270e749722b6474684/live_fa0ed380dfbe11eeabd66ba1b9ba93a1/index.fmp4.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://stream-207963.castr.net/65313d270e749722b6474684/live_0424eb20dfbf11ee821911a0b6ba5091/index.fmp4.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://stream-207963.castr.net/65313d270e749722b6474684/live_0bd65ed0dfbf11ee848c53d8a686e201/index.fmp4.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://stream-207963.castr.net/65313d270e749722b6474684/live_19c1e870dfbf11eeadd41749c3286f4a/index.fmp4.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://stream-207963.castr.net/65313d270e749722b6474684/live_2b589fc0dfbf11ee9ce13534ca2a46c3/index.fmp4.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2050,7 +2050,7 @@
     "last_status": "unknown"
   },
   "https://rpn3.bozztv.com/ssh101/ssh101/canal30mx/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2115,7 +2115,7 @@
     "last_status": "ok"
   },
   "https://video2.lhdserver.es/despiertatv/live.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2135,7 +2135,7 @@
     "last_status": "unknown"
   },
   "https://vdo6.instainternet.com:3272/live/jobetalborezlive.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2145,7 +2145,7 @@
     "last_status": "ok"
   },
   "https://s5.mexside.net:1936/elsonorense/elsonorense/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2405,12 +2405,12 @@
     "last_status": "ok"
   },
   "https://cloudvideo.servers10.com:8081/8072/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://5caf24a595d94.streamlock.net:1937/stream56/stream56/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2430,9 +2430,9 @@
     "last_status": "ok"
   },
   "https://webprod.sipse.com.mx:8080/show/merida.m3u8": {
-    "failures": 10,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://webprod.sipse.com.mx:8080/show/tvcun.m3u8": {
     "failures": 0,
@@ -2445,7 +2445,7 @@
     "last_status": "ok"
   },
   "http://200.115.120.1:8000/play/ca82266/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2455,7 +2455,7 @@
     "last_status": "ok"
   },
   "https://video0.rogohosting.com:19360/4982/4982.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2480,14 +2480,14 @@
     "last_status": "unknown"
   },
   "https://58fe359775f31.streamlock.net/tvuv/myStream/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://5ca3e84a76d30.streamlock.net/teleyucatan/videoteleyucatan/playlist.m3u8": {
-    "failures": 4,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://mdstrm.com/live-stream-playlist/62f2c855f7981b5a5a2d8763.m3u8": {
     "failures": 0,
@@ -2525,7 +2525,7 @@
     "last_status": "ok"
   },
   "http://streamingcws20.com:1935/tmtv/videotmtv/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2645,12 +2645,12 @@
     "last_status": "ok"
   },
   "https://5ca3e84a76d30.streamlock.net/uacj/videouacj/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://liveos.bytecazt.com/udgtv/streams/cfprivq23akg00a7ke2g_d306m7q9io6g00fsq3cg_.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2686,8 +2686,8 @@
   },
   "http://15.204.246.24:8080/WarnerChannelHD/index.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://jukin-weatherspy-2-mx.samsung.wurl.tv/playlist.m3u8": {
     "failures": 0,
@@ -2720,9 +2720,9 @@
     "last_status": "ok"
   },
   "https://5ca9af4645e15.streamlock.net/chiapas/videochiapas/playlist.m3u8": {
-    "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "failures": 1,
+    "last_error": "HTTP 404",
+    "last_status": "failed"
   },
   "https://tv91.hostingnuclear.com:19360/xhunestv/xhunestv.m3u8": {
     "failures": 0,
@@ -2730,7 +2730,7 @@
     "last_status": "ok"
   },
   "https://5f2c1b0d880e5.streamlock.net/zacatecas/videozacatecas/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -2821,8 +2821,8 @@
   },
   "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_8/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_5/index.m3u8": {
     "failures": 0,
@@ -3001,8 +3001,8 @@
   },
   "https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: The read operation timed out",
+    "last_status": "unknown"
   },
   "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_2/index.m3u8": {
     "failures": 0,
@@ -3041,8 +3041,8 @@
   },
   "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_7_fhd/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_fhd/index.m3u8": {
     "failures": 0,
@@ -3061,8 +3061,8 @@
   },
   "https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=1313540": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: The read operation timed out",
+    "last_status": "unknown"
   },
   "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sports_news/index.m3u8": {
     "failures": 0,
@@ -3096,13 +3096,13 @@
   },
   "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_5_hd/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_6_hd/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_7_hd/index.m3u8": {
     "failures": 0,
@@ -3116,8 +3116,8 @@
   },
   "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_9_hd/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "https://bein-xtra-bein.amagi.tv/playlist.m3u8": {
     "failures": 0,
@@ -3196,8 +3196,8 @@
   },
   "http://edge02.cdn.omxx.net/live/fr/fr/unit/foot/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport2/live_fullhd?offsetSeconds=0": {
     "failures": 0,
@@ -3295,7 +3295,7 @@
     "last_status": "ok"
   },
   "https://edge.livestreaminggroup.info/colimdotvlive/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -3326,8 +3326,8 @@
   },
   "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_1_fhd/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_3/index.m3u8": {
     "failures": 0,
@@ -3415,7 +3415,7 @@
     "last_status": "ok"
   },
   "https://live.elheddaftv.com:8081/elheddaftv/index.m3u8": {
-    "failures": 4,
+    "failures": 5,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -3575,7 +3575,7 @@
     "last_status": "ok"
   },
   "http://46.244.99.71:8181/stream/74/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -3851,8 +3851,8 @@
   },
   "http://15.204.246.24:8080/GolfChannelHD/index.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://d3uyzhwvmemdyf.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/HardKnocks-SportsTribal/121.m3u8": {
     "failures": 0,
@@ -3875,9 +3875,9 @@
     "last_status": "ok"
   },
   "https://dethich.pw/htvthethao/index.m3u8": {
-    "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "failures": 1,
+    "last_error": "HTTP 404",
+    "last_status": "failed"
   },
   "https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8": {
     "failures": 0,
@@ -3976,8 +3976,8 @@
   },
   "https://distribution.sportitalialive.it/origin/laziostyle_abr/playlist.m3u8": {
     "failures": 0,
-    "last_error": "Error temporal: <urlopen error [Errno 111] Connection refused>",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://87.229.103.60:1935/liverelay/loverseny2.sdp/playlist.m3u8": {
     "failures": 0,
@@ -4010,7 +4010,7 @@
     "last_status": "ok"
   },
   "https://tvsen6.aynaott.com/MarqueeSportsNetwork/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -4075,7 +4075,7 @@
     "last_status": "ok"
   },
   "http://181.78.8.199:8000/play/a0fr/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -4190,7 +4190,7 @@
     "last_status": "ok"
   },
   "http://23.237.104.106:8080/USA_NESN/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -4206,8 +4206,8 @@
   },
   "http://edge02.cdn.omxx.net/live/en/us/unit/nfl_redzone/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "HTTP 504: revisar",
+    "last_status": "unknown"
   },
   "https://stream1.antenaplay.ro/promo/nhl-27-2812/chunklist.m3u8": {
     "failures": 0,
@@ -4216,8 +4216,8 @@
   },
   "http://edge02.cdn.omxx.net/live/en/us/unit/nhl_network/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "https://d265y4sk8257lt.cloudfront.net/nh.m3u8": {
     "failures": 0,
@@ -4241,13 +4241,13 @@
   },
   "http://antm.dynu.net:14285/rtp/232.84.1.208:9222": {
     "failures": 0,
-    "last_error": "HTTP 401: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://antm.dynu.net:14285/rtp/232.84.1.220:9294": {
     "failures": 0,
-    "last_error": "HTTP 401: revisar",
-    "last_status": "unknown"
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_2/live.livx/playlist.m3u8": {
     "failures": 0,
@@ -4451,8 +4451,8 @@
   },
   "http://edge02.cdn.omxx.net/live/ro/ro/unit/prima_sport_5/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/prima_sport/live_mq?offsetSeconds=0": {
     "failures": 0,
@@ -4646,8 +4646,8 @@
   },
   "http://edge02.cdn.omxx.net/live/it/it/unit/sky-sport-max/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "http://94.130.48.67:8042/stream/53/index.m3u8": {
     "failures": 0,
@@ -4671,8 +4671,8 @@
   },
   "http://edge02.cdn.omxx.net/live/it/it/unit/sky-sport-nba/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "http://94.130.48.67:8042/stream/50/index.m3u8": {
     "failures": 0,
@@ -4805,29 +4805,29 @@
     "last_status": "unknown"
   },
   "https://di-yx2saj20.vo.lswcdn.net/sportitalia/smil:silive24.smil/playlist.m3u8": {
-    "failures": 3,
+    "failures": 4,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://distribution.sportitalialive.it/sportitalia/sihd_abr2/playlist.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: <urlopen error [Errno 111] Connection refused>",
+    "last_status": "unknown"
   },
   "https://di-yx2saj20.vo.lswcdn.net/sportitalia/smil:simotori.smil/playlist.m3u8": {
-    "failures": 3,
+    "failures": 4,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: <urlopen error [Errno 111] Connection refused>",
+    "last_status": "unknown"
   },
   "https://live-3.otcnet.ru/sportivny/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "HTTP 503: revisar",
+    "last_status": "unknown"
   },
   "https://do5w74cshknmq.cloudfront.net/scheduler/scheduleMaster/442.m3u8": {
     "failures": 0,
@@ -4876,7 +4876,7 @@
   },
   "https://bl.webcaster.pro/media/playlist/free_fe8dc1b768a84b8b0333db826471f17e_hd/33_85479982/1080p/8666c3e935faf6ef47ffd601e8e48868/4821408969.m3u8": {
     "failures": 0,
-    "last_error": "HTTP 403: revisar",
+    "last_error": "Error temporal: <urlopen error _ssl.c:1130: The handshake operation timed out>",
     "last_status": "unknown"
   },
   "https://rightsboosterltd-scl-2-eu.rakuten.wurl.tv/playlist.m3u8": {
@@ -4920,7 +4920,7 @@
     "last_status": "ok"
   },
   "https://tvsen5.aynaott.com/TnMn5kZz8aLm/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -5010,12 +5010,12 @@
     "last_status": "unknown"
   },
   "https://play-fulltv.com.ar/playtvpre/tntsportschile.m3u8": {
-    "failures": 2,
+    "failures": 3,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
   "https://fox.hostlagarto.com:8081/toursporttv/playlist.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -5066,8 +5066,8 @@
   },
   "http://edge02.cdn.omxx.net/live/se/se/unit/v_sport_hockey/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "Error temporal: timed out",
+    "last_status": "unknown"
   },
   "http://edge02.cdn.omxx.net/live/se/se/unit/tv4_motor/index.m3u8": {
     "failures": 0,
@@ -5086,8 +5086,8 @@
   },
   "http://edge02.cdn.omxx.net/live/se/se/unit/c_more_live_3/index.m3u8": {
     "failures": 0,
-    "last_error": "",
-    "last_status": "ok"
+    "last_error": "HTTP 504: revisar",
+    "last_status": "unknown"
   },
   "http://edge02.cdn.omxx.net/live/se/se/unit/c_more_live_4/index.m3u8": {
     "failures": 0,
@@ -5205,9 +5205,9 @@
     "last_status": "ok"
   },
   "https://dethich.pw/thvl4/index.m3u8": {
-    "failures": 1,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "https://live.enfoque.media:5443/live/streams/vinxtv.m3u8": {
     "failures": 0,
@@ -5225,9 +5225,9 @@
     "last_status": "ok"
   },
   "https://dethich.pw/vtv6/index.m3u8": {
-    "failures": 1,
-    "last_error": "HTTP 404",
-    "last_status": "failed"
+    "failures": 0,
+    "last_error": "",
+    "last_status": "ok"
   },
   "http://186.33.57.100:8000/play/a1st/index.m3u8": {
     "failures": 0,
@@ -5245,7 +5245,7 @@
     "last_status": "unknown"
   },
   "https://tvsen5.aynaott.com/willowhd/index.m3u8": {
-    "failures": 11,
+    "failures": 12,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -5390,7 +5390,7 @@
     "last_status": "ok"
   },
   "https://stream1.antenaplay.ro/promo/nhl-19-2012/chunklist.m3u8": {
-    "failures": 3,
+    "failures": 4,
     "last_error": "HTTP 404",
     "last_status": "failed"
   },
@@ -5405,7 +5405,7 @@
     "last_status": "ok"
   },
   "http://70.39.201.210/gatt?id=gat%3A%3Avideoland-sport": {
-    "failures": 3,
+    "failures": 4,
     "last_error": "HTTP 404",
     "last_status": "failed"
   }
