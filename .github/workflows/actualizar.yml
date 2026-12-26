@@ -1,4 +1,3 @@
-
 name: Actualizar lista IPTV
 
 on:
@@ -29,6 +28,10 @@ jobs:
       - name: Depurar transmisiones
         run: python depurar.py
 
+      - name: Traducir categorias al español
+        continue-on-error: true
+        run: python traducir_categorias.py
+
       - name: Guardar lista actualizada
         run: |
           git config user.name "github-actions[bot]"
@@ -39,9 +42,13 @@ jobs:
           git add historial_fallos.json
           git add Informe_Depuracion.txt
           git add Canales_En_Revision.m3u
-          
+
+          if [ -f traducciones_cache.json ]; then
+            git add traducciones_cache.json
+          fi
+
           if ! git diff --cached --quiet; then
-            git commit -m "Actualizar y depurar lista IPTV"
+            git commit -m "Actualizar, depurar y traducir lista IPTV"
             git push
           else
             echo "La lista no presenta cambios."
